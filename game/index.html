@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Night Market Rush</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <div class="game-wrap">
+    <!-- HUD: SCORE on top, WAVE + HI-SCORE in the middle, LIVES + CREDITS on the right -->
+    <div class="hud">
+      <div class="hud-left">SCORE <span id="score">0</span></div>
+      <div class="hud-mid">WAVE <span id="wave">1</span><span class="hud-sep">|</span>HI-SCORE <span id="hiScore">0</span></div>
+      <div class="hud-right">LIVES <span id="lives"></span><span class="hud-sep">|</span>CREDITS <span id="credits">3</span></div>
+    </div>
+
+    <!-- Combo badge, shown at combo x2 and up -->
+    <div id="comboBadge" class="combo-badge hidden">COMBO x<span id="comboMult">2</span></div>
+
+    <!-- Customer orders: dish cards + patience bars -->
+    <div id="orders" class="orders"></div>
+
+    <div class="canvas-wrap">
+      <canvas id="game" width="960" height="560"></canvas>
+
+      <!-- Start screen -->
+      <div id="startScreen" class="overlay">
+        <div class="lantern-row"><span>🏮</span><span>🏮</span><span>🏮</span></div>
+        <h1>NIGHT MARKET <span class="rush">RUSH</span></h1>
+        <p class="tagline">Night falls, customers pour in. Catch the right ingredients, in the right order, and don't let anyone walk away!</p>
+        <div class="howto">
+          <div>🛒 Move the tray: <b>← → / A D</b> or <b>mouse</b></div>
+          <div>🍜 Catch ingredients in the <b>exact order</b> on the dish card</div>
+          <div>❤️ Wrong ingredient: <b>lose 1 heart</b> - Customer waits too long: <b>walks away, lose 1 heart</b></div>
+          <div>🔥 Serve 3 dishes in a row with no mistakes: <b>combo x2, x3</b> - points multiply</div>
+        </div>
+        <button id="startBtn" class="big-btn">OPEN UP 🍜</button>
+        <p class="keys">P: pause &nbsp;•&nbsp; M: mute &nbsp;•&nbsp; ENTER: start / play again</p>
+      </div>
+
+      <!-- Pause -->
+      <div id="pauseScreen" class="overlay hidden">
+        <h1 class="pause-title">TAKE A BREATHER ☕</h1>
+        <p class="tagline">The stall is waiting, customers are hungry. Press P or ENTER to keep selling.</p>
+        <button id="resumeBtn" class="big-btn">KEEP SELLING 🔥</button>
+      </div>
+
+      <!-- Game over -->
+      <div id="overScreen" class="overlay hidden">
+        <h1 class="over-title">CLOSING TIME! 🌙</h1>
+        <p class="tagline">The market is closed and the customers have gone home. Today you sold:</p>
+        <div class="final-box">
+          <div class="final-label">FINAL SCORE</div>
+          <div id="finalScore" class="final-score">0</div>
+          <div class="final-stats">
+            <span>WAVE <b id="finalWave">1</b></span>
+            <span>DISHES SERVED <b id="finalDishes">0</b></span>
+            <span>BEST COMBO <b id="finalCombo">x1</b></span>
+          </div>
+        </div>
+        <button id="againBtn" class="big-btn">OPEN AGAIN 🔥</button>
+        <p class="keys">or press ENTER to open again</p>
+      </div>
+
+      <!-- Center banner: wave clear, combo... -->
+      <div id="banner" class="banner hidden"></div>
+    </div>
+
+    <div class="footer">
+      <span>NIGHT MARKET RUSH - an original night market arcade game</span>
+      <span>SOUND: <span id="soundState">ON</span></span>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
